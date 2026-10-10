@@ -131,7 +131,7 @@ export async function downloadPDF(template: Template, elements: EditorElement[])
 
     // Create PDF using simple structure: embed JPEG in a PDF
     const pdfBytes = createSimplePDF(dataUrl, widthPt, heightPt, canvas.width, canvas.height);
-    const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const pdfBlob = new Blob([pdfBytes as BlobPart], { type: 'application/pdf' });
     const pdfUrl = URL.createObjectURL(pdfBlob);
 
     const link = document.createElement('a');
